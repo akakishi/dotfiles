@@ -27,7 +27,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lock))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(notifications))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(printScreen))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("smile"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("smile"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.config/waybar/scripts/launch_waybar.sh"))
 hl.bind(mainMod .. " + period", function()
@@ -131,7 +131,7 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 -- Game Mode
-hl.bind("SUPER + F1", function()
+hl.bind(mainMod .. " + F1", function()
 	local game_mode = (hl.get_config("animations.enabled") == false)
 	if game_mode then
 		hl.exec_cmd("hyprctl reload")
@@ -156,7 +156,7 @@ hl.bind("SUPER + F1", function()
 end)
 
 -- Cycle Layouts
-hl.bind("SUPER + tab", function()
+hl.bind(mainMod .. " + CTRL + TAB", function()
 	local workspace = hl.get_active_workspace()
 	local next_layout = "dwindle"
 
@@ -184,4 +184,22 @@ hl.bind("SUPER + tab", function()
 		timeout = 1500,
 		duration = 1500,
 	})
+end)
+
+-- Plugin: HyMission
+hl.bind(mainMod .. " + TAB", function()
+	hl.plugin.hymission.toggle("forceall")
+end)
+hl.bind(mainMod .. " + SHIFT + TAB", function()
+	hl.plugin.hymission.stage_toggle("forceall")
+end)
+
+-- Plugin: HyprCapture
+hl.bind(mainMod .. " + SHIFT + S", hl.plugin.hyprcapture.open)
+hl.bind(mainMod .. " + CTRL + S", hl.plugin.hyprcapture.open_editor)
+hl.bind(mainMod .. " + SHIFT + A", function()
+	hl.plugin.hyprcapture.open("window")
+end)
+hl.bind(mainMod .. " + SHIFT + D", function()
+	hl.plugin.hyprcapture.open("fullscreen")
 end)

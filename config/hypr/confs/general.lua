@@ -44,6 +44,27 @@ hl.config({
 		enabled = true,
 	},
 	xwayland = {
-		force_zero_scaling = true,
+		force_zero_scaling = false,
+	},
+	plugin = {
+		hymission = {
+			stage_enabled = 1,
+			stage_card_min_width = 120,
+			stage_card_max_width = 0,
+			stage_window_rounding = -1.0,
+			stage_window_decorations = 0,
+			stage_scrolling_desktop_edge_width = 32,
+			stage_scrolling_preview_edge_width = 16,
+			stage_show_empty = 0,
+			stage_show_active = 0,
+			stage_empty_slots = 0,
+			stage_backdrop = 0,
+			stage_active_glow = 0,
+			stage_even_spacing = 0,
+			stage_drop_follow = 0,
+			stage_drag_reorder = 1,
+			stage_click_hover_recenter_guard = 1,
+			stage_maximize_cover_strip = 0,
+		},
 	},
 })
